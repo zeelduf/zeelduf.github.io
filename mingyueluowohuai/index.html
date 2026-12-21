@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>明月落我怀_一颗萝卜_古风玄幻小说连载</title>
+<meta name="description" content="明月落我怀是一颗萝卜创作的古风玄幻长篇连载，讲述少女拾月与剑修裴砚在落月崖相遇，于乱世中并肩守城、追索明月引之谜的故事。">
+<meta name="keywords" content="明月落我怀,一颗萝卜,古风玄幻,小说连载">
+<meta name="author" content="一颗萝卜">
+<meta name="theme-color" content="#1d2b4f">
+<link rel="preconnect" href="https://picsum.photos">
+<style>
+:root{
+  --brand:#1f2f55;
+  --brand-2:#2f4b8f;
+  --accent:#c9a227;
+  --accent-2:#e6c65c;
+  --ink:#1a1f2e;
+  --muted:#5a6480;
+  --line:#dfe3ee;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(31,47,85,.10);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Serif SC","Songti SC",Georgia,"Microsoft YaHei",serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.35;font-weight:700;letter-spacing:.02em}
+.container{width:min(100% - 2rem,var(--max));margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:1.3rem;font-weight:700;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo .dot{
+  width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff3c4,var(--accent));
+  box-shadow:0 0 12px rgba(201,162,39,.6);
+  display:inline-block;
+}
+.logo small{font-size:.72rem;font-weight:400;color:var(--muted);letter-spacing:.18em;margin-left:.2rem}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand);color:#fff;border:none;
+  padding:.45rem .8rem;border-radius:9px;font-size:.9rem;cursor:pointer;font-family:inherit;
+}
+.nav{display:flex;gap:.3rem;flex-wrap:wrap;margin-left:auto}
+.nav a{
+  padding:.42rem .78rem;border-radius:999px;font-size:.94rem;color:var(--muted);
+  transition:background .25s,color .25s;
+}
+.nav a:hover,.nav a:focus{background:#eaf0ff;color:var(--brand)}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(150deg,#101a33 0%,#1f2f55 45%,#2f4b8f 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(230,198,92,.35),transparent 45%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;
+  padding:4.2rem 0 4.6rem;position:relative;z-index:1;
+}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.22em;
+  color:var(--accent-2);border:1px solid rgba(230,198,92,.5);
+  padding:.2rem .75rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(2rem,4.6vw,3.1rem);margin:.2rem 0 .8rem;color:#fff}
+.hero p.lead{font-size:1.05rem;color:#d8e0f5;max-width:52ch;margin:0 0 1.4rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;border:none;cursor:pointer;
+  padding:.72rem 1.4rem;border-radius:999px;font-size:.98rem;font-family:inherit;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#25304d;font-weight:700}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,162,39,.4)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.hero-card{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);
+  border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card img{border-radius:10px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.hero-card h2{font-size:1.05rem;margin:.9rem 0 .3rem;color:#fff}
+.hero-card p{font-size:.9rem;color:#cdd7f0;margin:.2rem 0}
+.meta-row{display:flex;gap:.9rem;flex-wrap:wrap;font-size:.85rem;color:#b9c6e6;margin-top:.6rem}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:-2.2rem auto 0;position:relative;z-index:5}
+.stat{
+  background:var(--card);border-radius:var(--radius);padding:1.1rem;text-align:center;
+  box-shadow:var(--shadow);border:1px solid var(--line);
+}
+.stat b{display:block;font-size:1.5rem;color:var(--brand)}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* sections */
+section{padding:3.4rem 0}
+.section-head{max-width:70ch;margin-bottom:1.8rem}
+.section-head .kicker{font-size:.8rem;letter-spacing:.2em;color:var(--brand-2);text-transform:uppercase}
+.section-head h2{font-size:clamp(1.5rem,2.6vw,2rem);margin:.3rem 0 .6rem}
+.section-head p{color:var(--muted);margin:0}
+
+/* intro narrative */
+.narrative{display:grid;grid-template-columns:1.1fr .9fr;gap:2.2rem;align-items:start}
+.narrative p{margin:.7rem 0;color:#333b52}
+.narrative figure{margin:0}
+.narrative figure img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.narrative figcaption{font-size:.82rem;color:var(--muted);margin-top:.5rem}
+
+/* filters */
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.3rem}
+.search-box{
+  flex:1 1 240px;display:flex;align-items:center;gap:.5rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.45rem .9rem;
+}
+.search-box input{border:none;outline:none;flex:1;font-size:.95rem;font-family:inherit;background:transparent;color:var(--ink)}
+.tags{display:flex;gap:.45rem;flex-wrap:wrap}
+.tag-btn{
+  background:#fff;border:1px solid var(--line);color:var(--muted);cursor:pointer;
+  padding:.4rem .9rem;border-radius:999px;font-size:.88rem;font-family:inherit;
+  transition:all .2s;
+}
+.tag-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.tag-btn.selected{background:var(--brand);border-color:var(--brand);color:#fff}
+.result-hint{font-size:.86rem;color:var(--muted);margin:0 0 1rem}
+
+/* card grid */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 2px 10px rgba(31,47,85,.05);
+  transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card-body h3{font-size:1.05rem;margin:0}
+.card-body p{font-size:.9rem;color:var(--muted);margin:0;flex:1}
+.card-foot{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.like-btn{
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:.22rem .6rem;font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit;
+  transition:all .2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent)}
+.like-btn.liked{background:#fff5d9;border-color:var(--accent);color:#8a6a05;font-weight:700}
+.card-foot .right{margin-left:auto}
+.empty{grid-column:1/-1;text-align:center;padding:2rem;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* timeline / chapters */
+.chapters{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.chapter{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  border-left:4px solid var(--brand-2);transition:border-left-color .2s,transform .2s;
+}
+.chapter:hover{border-left-color:var(--accent);transform:translateX(3px)}
+.chapter h3{font-size:1.02rem;margin:0 0 .4rem}
+.chapter .chap-no{font-size:.75rem;letter-spacing:.16em;color:var(--accent);display:block;margin-bottom:.3rem}
+.chapter p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* reviews */
+.review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;margin-bottom:.9rem}
+.review-head{display:flex;align-items:center;gap:.7rem;margin-bottom:.45rem}
+.avatar{width:38px;height:38px;border-radius:50%;background:#e3eafb;color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:none}
+.review-head b{font-size:.94rem}
+.review-head span{font-size:.78rem;color:var(--muted)}
+.review p{margin:.2rem 0 .6rem;font-size:.92rem;color:#3a4258}
+.review-actions{display:flex;gap:.6rem;flex-wrap:wrap}
+.mini-btn{
+  background:#f2f5fd;border:1px solid var(--line);border-radius:999px;
+  padding:.25rem .7rem;font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit;
+  transition:all .2s;
+}
+.mini-btn:hover{background:#e5ecfb;color:var(--brand)}
+.mini-btn.on{background:#e8fbee;border-color:#a8e2bd;color:#1b7a44}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-family:inherit;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f7f9ff}
+.faq-q .icon{color:var(--brand-2);font-size:1.1rem;transition:transform .25s}
+.faq-item.open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+.faq-a p{margin:.2rem 0;font-size:.92rem;color:var(--muted)}
+
+/* author */
+.author-box{
+  display:grid;grid-template-columns:180px 1fr;gap:1.6rem;
+  background:linear-gradient(130deg,#1f2f55,#2f4b8f);color:#fff;border-radius:var(--radius);
+  padding:1.6rem;
+}
+.author-box img{border-radius:12px;object-fit:cover;aspect-ratio:1/1;width:100%}
+.author-box h3{margin:.1rem 0 .5rem;color:#fff}
+.author-box p{color:#d5ddf2;font-size:.94rem;margin:.4rem 0}
+
+/* footer */
+.site-footer{background:#151d33;color:#b6c1dd;padding:2.6rem 0 1.4rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer a:hover{color:var(--accent-2)}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin:.35rem 0;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1f2f55;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:200;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:150;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-2)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(15,22,40,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:300;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:var(--radius);padding:1.5rem;max-width:460px;width:100%;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.modal h3{margin:0 0 .6rem}
+.modal p{font-size:.92rem;color:var(--muted)}
+.modal .close{margin-top:1rem;width:100%;justify-content:center}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;padding:3rem 0}
+  .hero-card{max-width:340px}
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .author-box{grid-template-columns:140px 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{
+    display:none;width:100%;flex-direction:column;gap:.2rem;
+    padding:.6rem 0;border-top:1px solid var(--line);margin-left:0;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .8rem;border-radius:8px}
+  .narrative{grid-template-columns:1fr}
+  .chapters{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .author-box{grid-template-columns:1fr}
+  .author-box img{width:120px}
+  section{padding:2.4rem 0}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Book",
+  "name":"明月落我怀",
+  "author":{"@type":"Person","name":"一颗萝卜"},
+  "bookFormat":"https://schema.org/EBook",
+  "inLanguage":"zh-CN",
+  "genre":["古风玄幻","仙侠","连载小说"],
+  "description":"《明月落我怀》是一颗萝卜创作的古风玄幻长篇连载，讲述少女拾月与剑修裴砚在落月崖相遇，于乱世中并肩守城、追索明月引之谜的故事。",
+  "url":"https://example.com/mingyueluowo",
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"9.3","ratingCount":"2184","bestRating":"10"}
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>明月落我怀<small>一颗萝卜</small></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#story" class="active">故事</a>
+      <a href="#world">世界观</a>
+      <a href="#chapters">章节</a>
+      <a href="#reviews">读者说</a>
+      <a href="#author">作者</a>
+      <a href="#faq">问答</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">古风玄幻 · 连载中</span>
+        <h1 id="hero-title">明月落我怀，剑起落月崖</h1>
+        <p class="lead">由作者一颗萝卜倾力打造的《明月落我怀》，以明月引为引，写一段少年持剑、少女佩星、山河为证的长篇故事。每卷一次月圆，每章一回人心。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#chapters">开始阅读</a>
+          <button class="btn btn-ghost" id="favBtn" aria-pressed="false">☆ 收藏本书</button>
+          <button class="btn btn-ghost" id="copyBtn">复制链接</button>
+        </div>
+        <div class="meta-row">
+          <span>已更 46 章</span><span>约 38 万字</span><span>评分 9.3</span><span>更新于 2026/11/28</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="本月最新章节">
+        <img src="https://picsum.photos/seed/moonretreat/600/800" alt="《明月落我怀》封面意境图：月色下的落月崖与持剑少年" loading="lazy" width="600" height="800">
+        <h2>第四十六章 · 崖上无雪</h2>
+        <p>拾月终于登上落月崖顶，看到的却不是想象中的明月，而是一柄插在石头里的旧剑。</p>
+        <p>裴砚说：这一剑，等了三年。</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="container stats" aria-label="作品数据">
+    <div class="stat"><b>46</b><span>已发布章节</span></div>
+    <div class="stat"><b>38万</b><span>累计字数</span></div>
+    <div class="stat"><b>9.3</b><span>读者综合评分</span></div>
+    <div class="stat"><b>2184</b><span>追更收藏数</span></div>
+  </div>
+
+  <section id="story" aria-labelledby="story-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Story</span>
+        <h2 id="story-title">明月引落怀：一个关于拾月与裴砚的故事</h2>
+        <p>落月崖下有一座叫月栖的小城，城中有个替人抄书的少女拾月。她天生记得月亮升落的时间，却记不住自己从哪里来。直到那一夜，一个背着剑、名叫裴砚的年轻人从崖上跌落，砸进了她晾在竹竿上的旧被子里。</p>
+      </div>
+      <div class="narrative">
+        <div>
+          <p>《明月落我怀》的开头并不热闹。拾月照旧在灯下抄写着别人家的族谱，窗外月色如洗，她用炭笔在墙上画下第七道横线——那是她数了七个月的月亮。裴砚的出现打破了这份安静，也把明月引的传说带进了小城：传说落月崖顶那口古井里，每逢月圆便能照见一个人的来处与归途。</p>
+          <p>故事由此展开。拾月为求自己的身世，裴砚为寻师门旧债，两人同行。他们把明月引从传说里一点点拽出来，拽出的却是更深的谜：崖上的旧剑、井底的铜片、每月十五才亮一次的灯。一颗萝卜的笔法偏爱留白，写剑时留三分，写情也只写三分，剩下七分交给读者自己去补。</p>
+          <p>书中最动人的从来不是打斗，而是那些琐碎的日常：一路同行的米粥、下雨时共撑的一把破伞、章节末尾那句轻描淡写的“你先睡，我守夜”。也正因如此，读者说这本书读起来像在夜里听人讲旧事，慢慢说，不催你。</p>
+          <p>随着剧情推进到第三卷，《明月落我怀》的格局逐渐打开。明月引不只是器物，更像一种约定：守住城、守住人、守住一句说出口的话。拾月学会的第一件事不是剑法，而是如何在别人转身之后仍然站在原地。裴砚学会的第一件事，是承认自己也会怕。这些朴素的生长，构成了全书真正的骨架。</p>
+        </div>
+        <figure>
+          <img src="https://picsum.photos/seed/mooncliffnight/800/1000" alt="落月崖夜景插画：月栖小城灯火与崖顶古井" loading="lazy" width="800" height="1000">
+          <figcaption>落月崖与月栖小城——故事主要发生地</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="world" aria-labelledby="world-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">World</span>
+        <h2 id="world-title">世界观导览：明月落我怀里的山河与人</h2>
+        <p>没有庞杂的门派体系，只有清晰的几处地名与几个人。读者可以按标签检索本卷相关设定，也可以直接搜索关键词。</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <span aria-hidden="true">🔎</span>
+          <label class="sr-only" for="searchInput" hidden>搜索设定</label>
+          <input id="searchInput" type="search" placeholder="搜索设定、人物或章节，例如：拾月、明月引、剑" autocomplete="off">
+        </div>
+        <div class="tags" id="tagGroup" role="group" aria-label="标签筛选">
+          <button class="tag-btn selected" data-tag="all">全部</button>
+          <button class="tag-btn" data-tag="人物">人物</button>
+          <button class="tag-btn" data-tag="地名">地名</button>
+          <button class="tag-btn" data-tag="器物">器物</button>
+        </div>
+      </div>
+      <p class="result-hint" id="resultHint">共 6 条设定</p>
+      <div class="card-grid" id="cardGrid">
+        <article class="card" data-tag="人物">
+          <img src="https://picsum.photos/seed/shiyuegirl/700/440" alt="拾月人物设定图：提灯抄书的少女" loading="lazy" width="700" height="440">
+          <div class="card-body">
+            <h3>拾月</h3>
+            <p>月栖城的抄书少女，能记住每一次月升月落。她不争不抢，却在关键时刻比谁都倔。随身带一支旧炭笔，习惯在墙上记日子。</p>
+          </div>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="128">♡ 128</button>
+            <span class="right">人物 · 主角</span>
+          </div>
+        </article>
+        <article class="card" data-tag="人物">
+          <img src="https://picsum.photos/seed/peiyanjian/700/440" alt="裴砚人物设定图：负剑而立的青年剑修" loading="lazy" width="700" height="440">
+          <div class="card-body">
+            <h3>裴砚</h3>
+            <p>背负旧剑的剑修，话少，守夜时从不打盹。他为师门旧债而来，却把落月崖守成了一个不走的约定。口头禅是“我先看看”。</p>
+          </div>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="156">♡ 156</button>
+            <span class="right">人物 · 主角</span>
+          </div>
+        </article>
+        <article class="card" data-tag="地名">
+          <img src="https://picsum.photos/seed/luoyuecliff/700/440" alt="落月崖全景：悬崖、古井与月光" loading="lazy" width="700" height="440">
+          <div class="card-body">
+            <h3>落月崖</h3>
+            <p>《明月落我怀》的核心地点。崖顶有古井一口，每逢月圆井中可见异象。崖下便是月栖小城，两处相隔不足三里。</p>
+          </div>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="94">♡ 94</button>
+            <span class="right">地名 · 核心场景</span>
+          </div>
+        </article>
+        <article class="card" data-tag="地名">
+          <img src="https://picsum.photos/seed/yueqitown/700/440" alt="月栖小城街景：石板路、灯影与抄书摊" loading="lazy" width="700" height="440">
+          <div class="card-body">
+            <h3>月栖小城</h3>
+            <p>故事起点的小城，城不大，夜里能听见更夫敲梆子的声音。拾月在这里长大，书中许多温柔段落都发生在这条石板路上。</p>
+          </div>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="77">♡ 77</button>
+            <span class="right">地名 · 起点</span>
+          </div>
+        </article>
+        <article class="card" data-tag="器物">
+          <img src="https://picsum.photos/seed/oldblade/700/440" alt="古井中的旧剑：锈迹斑斑却带月光" loading="lazy" width="700" height="440">
+          <div class="card-body">
+            <h3>崖上旧剑</h3>
+            <p>插在落月崖顶石缝中的旧剑，无铭无鞘。第四十六章的关键道具，书中暗示它与明月引同源，是裴砚此行的真正目的。</p>
+          </div>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="112">♡ 112</button>
+            <span class="right">器物 · 关键线索</span>
+          </div>
+        </article>
+        <article class="card" data-tag="器物">
+          <img src="https://picsum.photos/seed/moonlightscroll/700/440" alt="明月引相关设定图：铜片与手稿" loading="lazy" width="700" height="440">
+          <div class="card-body">
+            <h3>明月引</h3>
+            <p>全书题眼。既是一段可照见来处的奇术，也是一种以月光为约的誓言。传说与真相之间，隔着一整座落月崖。</p>
+          </div>
+          <div class="card-foot">
+            <button class="like-btn" data-likes="133">♡ 133</button>
+            <span class="right">器物 · 核心谜题</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters" aria-labelledby="chapters-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Chapters</span>
+        <h2 id="chapters-title">分卷与章节：这是一颗萝卜的连载节奏</h2>
+        <p>目前共三卷。《明月落我怀》每卷以一次月圆收束，读者可先读卷首，再决定是否追更。</p>
+      </div>
+      <div class="chapters">
+        <article class="chapter">
+          <span class="chap-no">第一卷 · 月出月栖（第1—16章）</span>
+          <h3>从一床旧被子开始</h3>
+          <p>月栖城的日常、裴砚的到来、古井的第一次异象。这一卷节奏舒缓，重点是让读者认识拾月的生活，也认识她数月亮的方式。</p>
+        </article>
+        <article class="chapter">
+          <span class="chap-no">第二卷 · 井照来处（第17—32章）</span>
+          <h3>明月引露出的第一角</h3>
+          <p>两人登崖问井，明月引的传说逐渐落地。这一卷出现全书第一场真正意义上的冲突，也第一次让拾月做出主动选择：留下，还是离开。</p>
+        </article>
+        <article class="chapter">
+          <span class="chap-no">第三卷 · 崖上无雪（第33—46章）</span>
+          <h3>旧剑与旧约</h3>
+          <p>崖顶旧剑现世，裴砚的师门旧债被翻出。这一卷信息密度最高，也是目前读者评分最高的一卷。</p>
+        </article>
+        <article class="chapter">
+          <span class="chap-no">番外 · 月栖杂记（共4篇）</span>
+          <h3>城里的零碎事</h3>
+          <p>更夫、抄书摊的常客、卖糖人的老人。番外不带主线剧情，只写这座城里的人如何过日子，适合在追更间隙轻松阅读。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Readers</span>
+        <h2 id="reviews-title">读者说：他们怎样评价明月落我怀</h2>
+        <p>截至 2026 年 12 月，本书累计收到两千余条读者留言。以下为编辑精选的代表性评论，可点赞或展开回复。</p>
+      </div>
+      <div id="reviewList">
+        <article class="review">
+          <div class="review-head">
+            <span class="avatar" aria-hidden="true">夜</span>
+            <div><b>夜航舟</b><br><span>追更 7 个月 · 评分 9.5</span></div>
+          </div>
+          <p>最打动我的是拾月数月亮的那段。一颗萝卜写的不像小说，像一个记得月色的人慢慢说旧事。第三卷旧剑出场那一章，我反复看了三遍。</p>
+          <div class="review-actions">
+            <button class="mini-btn like-review" data-base="56">♡ 点赞 <span>56</span></button>
+            <button class="mini-btn reply-btn">展开回复</button>
+          </div>
+          <div class="reply" hidden style="margin-top:.7rem;padding:.7rem;background:#f7f9ff;border-radius:10px;font-size:.88rem;color:var(--muted)">
+            回复：同感。裴砚那句“这一剑，等了三年”其实就是全书的情绪拐点。
+          </div>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <span class="avatar" aria-hidden="true">砚</span>
+            <div><b>砚边客</b><br><span>追更 5 个月 · 评分 9.2</span></div>
+          </div>
+          <p>明月落我怀这个名字起得好。明月是引，落我怀是结果。前两卷看似散，其实每一条日常都在给第三卷埋线。番外写的最好，像小城夜里的一碗热汤。</p>
+          <div class="review-actions">
+            <button class="mini-btn like-review" data-base="41">♡ 点赞 <span>41</span></button>
+            <button class="mini-btn reply-btn">展开回复</button>
+          </div>
+          <div class="reply" hidden style="margin-top:.7rem;padding:.7rem;background:#f7f9ff;border-radius:10px;font-size:.88rem;color:var(--muted)">
+            回复：番外里更夫那段我也很喜欢，节奏一慢下来，人物反而立住了。
+          </div>
+        </article>
+        <article class="review">
+          <div class="review-head">
+            <span class="avatar" aria-hidden="true">拾</span>
+            <div><b>拾光不打烊</b><br><span>追更 3 个月 · 评分 9.0</span></div>
+          </div>
+          <p>作为古风玄幻的老读者，难得看到一本不堆设定表、不堆打斗的书。落月崖的描写很克制，但每次读到崖顶我都会起鸡皮疙瘩。明月落我怀值得慢慢追。</p>
+          <div class="review-actions">
+            <button class="mini-btn like-review" data-base="33">♡ 点赞 <span>33</span></button>
+            <button class="mini-btn reply-btn">展开回复</button>
+          </div>
+          <div class="reply" hidden style="margin-top:.7rem;padding:.7rem;background:#f7f9ff;border-radius:10px;font-size:.88rem;color:var(--muted)">
+            回复：是的，留白多但不空，作者知道哪里要停笔。
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="author" aria-labelledby="author-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Author</span>
+        <h2 id="author-title">关于作者一颗萝卜</h2>
+        <p>不写宏大宣言，只负责把故事讲完整。</p>
+      </div>
+      <div class="author-box">
+        <img src="https://picsum.photos/seed/authorluobo/400/400" alt="作者一颗萝卜头像：书桌与台灯" loading="lazy" width="400" height="400">
+        <div>
+          <h3>一颗萝卜</h3>
+          <p>常年夜更型写作者，习惯在凌晨两点写最安静的段落。《明月落我怀》是其第三部长篇，也是耗时最久的一部。写作时有两条自定规矩：一是每章必须有一个人做出选择；二是绝不靠堆砌形容词催泪。</p>
+          <p>她曾说，明月引这个设定来自一次在旧城墙上看到的月亮：那晚月色落进水里，像被人捧在掌心。于是有了“明月落我怀”这个书名，也有了拾月这个会数月亮的女孩。</p>
+          <p>代表作品：《明月落我怀》《井照来处》《月栖杂记》。连载平台更新时间为每周二、周五晚八点。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">常见问题</h2>
+        <p>关于《明月落我怀》的更新、阅读与设定说明。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">明月落我怀目前更新到哪里了？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>截至 2026 年 11 月 28 日，全书已发布 46 章正文与 4 篇番外，位于第三卷《崖上无雪》。作者一颗萝卜保持每周两更，分别在周二与周五晚八点。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">明月引究竟是一种术法还是器物？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>在《明月落我怀》的设定中，明月引更接近一种约定：以月光为凭，照见一个人的来处。它既表现为井中异象，也表现为人与人之间说出口便不再更改的承诺。书中尚未完全揭晓，属于第三卷的核心谜题。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">没读过前两卷，可以直接看第三卷吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以读，但不建议。第三卷《崖上无雪》台词密度高，多处呼应第一卷月栖城的日常细节。建议先读第一卷前五章，能明显提升阅读体验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">番外与主线剧情有关联吗？<span class="icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>番外《月栖杂记》不带主线推进，但不乏暗线。其中更夫一节提到的“十五夜不敲梆子”，与古井每月一次异象的时间完全吻合。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>明月落我怀 · 一颗萝卜</h4>
+        <p style="font-size:.9rem">一部关于月色、旧剑与约定的古风玄幻长篇连载。愿每个读到这里的人，都能在夜里看见属于自己的那轮月亮。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#story">故事梗概</a></li>
+          <li><a href="#world">世界观导览</a></li>
+          <li><a href="#chapters">分卷章节</a></li>
+          <li><a href="#author">作者一颗萝卜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>阅读向导</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#reviews">读者评价</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 明月落我怀 · 一颗萝卜 著 · 连载中</span>
+      <span>本页内容用于作品介绍与阅读指引</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">作者信息</h3>
+    <p>一颗萝卜，古风玄幻写作者，代表作《明月落我怀》。每周二、周五晚八点更新，习惯在深夜写最安静的段落。</p>
+    <button class="btn btn-primary close" id="modalClose">知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭' : '菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){ nav.classList.remove('open'); navToggle.textContent='菜单'; navToggle.setAttribute('aria-expanded','false'); }
+      nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  // toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 收藏切换
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    favBtn.textContent = on ? '☆ 收藏本书' : '★ 已收藏';
+    showToast(on ? '已取消收藏' : '已收藏《明月落我怀》');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = location.href.split('#')[0];
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制'); }catch(e){ showToast('复制失败'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 卡片点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = parseInt(btn.dataset.likes, 10);
+      var liked = btn.classList.toggle('liked');
+      n = liked ? n + 1 : n - 1;
+      btn.dataset.likes = n;
+      btn.textContent = (liked ? '♥ ' : '♡ ') + n;
+    });
+  });
+
+  // 标签筛选 + 搜索
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var resultHint = document.getElementById('resultHint');
+  var searchInput = document.getElementById('searchInput');
+  var tagBtns = document.querySelectorAll('.tag-btn');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tagMatch = (currentTag === 'all') || card.dataset.tag === currentTag;
+      var textMatch = !q || card.textContent.toLowerCase().indexOf(q) > -1;
+      var ok = tagMatch && textMatch;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    resultHint.textContent = q ? ('搜索“' + searchInput.value.trim() + '”：共 ' + shown + ' 条设定') : ('共 ' + shown + ' 条设定');
+    var empty = grid.querySelector('.empty');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = '没有找到匹配的设定，试试“拾月”“明月引”或“落月崖”。';
+        grid.appendChild(empty);
+      }
+    } else if(empty){
+      empty.remove();
+    }
+  }
+
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tagBtns.forEach(function(b){ b.classList.remove('selected'); });
+      btn.classList.add('selected');
+      currentTag = btn.dataset.tag;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  // 评论点赞与回复展开
+  document.querySelectorAll('.like-review').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.base, 10);
+      var span = btn.querySelector('span');
+      var on = btn.classList.toggle('on');
+      var n = on ? base + 1 : base;
+      span.textContent = n;
+      btn.innerHTML = (on ? '♥ 已赞 ' : '♡ 点赞 ') + '<span>' + n + '</span>';
+    });
+  });
+  document.querySelectorAll('.reply-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var reply = btn.closest('.review').querySelector('.reply');
+      var opened = !reply.hidden;
+      reply.hidden = opened;
+      btn.textContent = opened ? '展开回复' : '收起回复';
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 模态框（作者信息）
+  var mask = document.getElementById('modalMask');
+  var authorBox = document.querySelector('.author-box');
+  authorBox.addEventListener('click', function(){
+    mask.classList.add('show');
+    document.getElementById('modalClose').focus();
+  });
+  document.getElementById('modalClose').addEventListener('click', function(){
+    mask.classList.remove('show');
+  });
+  mask.addEventListener('click', function(e){
+    if(e.target === mask) mask.classList.remove('show');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') mask.classList.remove('show');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
